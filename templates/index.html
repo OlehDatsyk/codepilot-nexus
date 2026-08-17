@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodePilot Nexus - AI Coding Agent</title>
+<link rel="stylesheet" href="/static/css/styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+</head>
+<body>
+
+<header class="app-header">
+  <div class="brand">
+    <span class="brand-mark">⌁</span>
+    <div class="brand-text">
+      <h1>CodePilot Nexus</h1>
+      <span class="brand-sub">AI Coding Agent</span>
+    </div>
+  </div>
+  <div class="header-controls">
+    <label class="header-field">
+      Provider
+      <select id="provider-select">
+        <option value="auto">Automatic</option>
+        <option value="openai">OpenAI</option>
+        <option value="anthropic">Claude</option>
+        <option value="gemini">Gemini</option>
+      </select>
+    </label>
+    <div class="ai-status" id="ai-status">
+      <span class="status-dot" id="status-dot"></span>
+      <span id="status-text">Checking...</span>
+    </div>
+    <button class="theme-toggle" id="theme-toggle" title="Toggle dark/light mode">🌙</button>
+  </div>
+</header>
+
+<div class="app-shell">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-title">Features</div>
+    <button class="nav-item active" data-feature="chat">💬 Ask AI</button>
+    <button class="nav-item" data-feature="explain">🔍 Explain</button>
+    <button class="nav-item" data-feature="debug">🐛 Debug</button>
+    <button class="nav-item" data-feature="review">📊 Code Review</button>
+    <button class="nav-item" data-feature="refactor">🔧 Refactor</button>
+    <button class="nav-item" data-feature="generate">✨ Generate Code</button>
+    <button class="nav-item" data-feature="tests">🧪 Generate Tests</button>
+    <button class="nav-item" data-feature="security">🔐 Security Scan</button>
+    <button class="nav-item" data-feature="performance">⚡ Performance</button>
+    <button class="nav-item" data-feature="translate">🔄 Translate</button>
+    <button class="nav-item" data-feature="documentation">📝 Documentation</button>
+    <button class="nav-item" data-feature="compare">🔀 Compare Code</button>
+    <div class="sidebar-footer">
+      <a href="#" id="providers-link">AI Provider Status</a>
+    </div>
+  </nav>
+
+  <main class="main-area">
+    <section class="panel input-panel">
+      <div class="panel-head">
+        <h2 id="feature-title">Ask AI</h2>
+        <p class="feature-desc" id="feature-desc">Ask a free-form question about programming or about the code below.</p>
+      </div>
+
+      <div class="field-row" id="language-row">
+        <label class="field">
+          Language
+          <select id="language-select"></select>
+        </label>
+        <label class="field" id="target-language-row" style="display:none;">
+          Target language
+          <select id="target-language-select"></select>
+        </label>
+        <label class="field" id="doc-type-row" style="display:none;">
+          Documentation type
+          <select id="doc-type-select">
+            <option value="docstrings">Docstrings / comments</option>
+            <option value="readme">README section</option>
+            <option value="api">API documentation</option>
+          </select>
+        </label>
+        <label class="field field-grow" id="upload-row">
+          Upload a file
+          <input type="file" id="file-input" accept=".py,.js,.jsx,.ts,.tsx,.java,.cpp,.cc,.cxx,.c,.h,.hpp,.cs,.go,.rs,.php,.rb,.html,.htm,.css,.sql,.json,.yaml,.yml,.md,.sh">
+        </label>
+      </div>
+
+      <label class="field" id="message-field" style="display:none;">
+        Message
+        <textarea id="message-input" rows="3" placeholder="What do you want to ask?"></textarea>
+      </label>
+
+      <label class="field" id="prompt-field" style="display:none;">
+        Describe what you want the AI to generate
+        <textarea id="prompt-input" rows="4" placeholder="e.g. Create a Python FastAPI endpoint for user authentication."></textarea>
+      </label>
+
+      <label class="field" id="code-field">
+        Code
+        <textarea id="code-input" class="code-textarea" rows="14" spellcheck="false" placeholder="Paste your code here..."></textarea>
+      </label>
+
+      <label class="field" id="code-b-field" style="display:none;">
+        Code B
+        <textarea id="code-b-input" class="code-textarea" rows="14" spellcheck="false" placeholder="Paste the second code sample here..."></textarea>
+      </label>
+
+      <div class="field-row" id="debug-fields" style="display:none;">
+        <label class="field">
+          Error message (optional)
+          <textarea id="error-input" rows="2" placeholder="e.g. TypeError: cannot read property 'x' of undefined"></textarea>
+        </label>
+        <label class="field">
+          Traceback (optional)
+          <textarea id="traceback-input" rows="2" placeholder="Paste the full traceback/stack trace here"></textarea>
+        </label>
+      </div>
+
+      <label class="field" id="goal-field" style="display:none;">
+        Refactor goal
+        <select id="goal-select">
+          <option value="cleaner and more readable code">Cleaner / more readable code</option>
+          <option value="simpler code with less complexity">Simpler code</option>
+          <option value="better architecture and separation of concerns">Better architecture</option>
+          <option value="clearer, more descriptive naming">Better naming</option>
+          <option value="improved runtime performance">Improved performance</option>
+          <option value="improved maintainability and testability">Improved maintainability</option>
+        </select>
+      </label>
+
+      <div class="action-row">
+        <button class="btn btn-primary" id="run-btn">Analyze Code</button>
+        <span class="char-count" id="char-count"></span>
+      </div>
+    </section>
+
+    <section class="panel result-panel">
+      <div class="panel-head">
+        <h2>AI Response</h2>
+        <div class="result-meta" id="result-meta"></div>
+      </div>
+      <div id="result-body" class="result-body">
+        <div class="empty-state">Run a feature from the left to see AI results here.</div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="toast-container" id="toast-container"></div>
+
+<div class="modal-overlay hidden" id="providers-modal">
+  <div class="modal">
+    <div class="modal-head">
+      <h3>AI Provider Status</h3>
+      <button class="modal-close" id="providers-modal-close">✕</button>
+    </div>
+    <div id="providers-modal-body" class="loading">Loading...</div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+<script src="/static/js/api.js"></script>
+<script src="/static/js/helpers.js"></script>
+<script src="/static/js/features.js"></script>
+<script src="/static/js/app.js"></script>
+</body>
+</html>
