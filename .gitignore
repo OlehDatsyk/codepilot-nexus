@@ -44,3 +44,11 @@ credentials.json
 token.json
 *.pem
 *.key
+
+
+venv/
+.venv/
+.env
+__pycache__/
+*.py[cod]
+.pytest_cache/
