@@ -1,5 +1,9 @@
 # CodePilot Nexus
 
+> **Live demo:** [codepilot-nexus.onrender.com](https://codepilot-nexus.onrender.com) · **Repository:** [OlehDatsyk/codepilot-nexus](https://github.com/OlehDatsyk/codepilot-nexus)
+>
+> Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
+
 CodePilot Nexus is an **AI coding agent** - a real developer tool, not a
 mockup - that explains, debugs, reviews, refactors, generates, translates,
 tests, and documents code using OpenAI, Anthropic Claude, or Google Gemini.
