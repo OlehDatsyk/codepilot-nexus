@@ -1,5 +1,7 @@
 # CodePilot Nexus
 
+[![CI](https://github.com/OlehDatsyk/codepilot-nexus/actions/workflows/ci.yml/badge.svg)](https://github.com/OlehDatsyk/codepilot-nexus/actions/workflows/ci.yml)
+
 > **Live demo:** [codepilot-nexus.onrender.com](https://codepilot-nexus.onrender.com) · **Repository:** [OlehDatsyk/codepilot-nexus](https://github.com/OlehDatsyk/codepilot-nexus)
 >
 > Hosted on Render's free plan, so the first visit after a quiet spell can take up to a minute while the service wakes up.
@@ -175,6 +177,10 @@ it (or run it from Terminal). Same behavior as the Windows launcher.
 uvicorn app:app --host 127.0.0.1 --port 8000 --reload
 ```
 Then open <http://localhost:8000>.
+
+**Tests:** `pytest -v` runs the offline suite (API keys are blanked in
+`tests/conftest.py`, so no provider is ever called). GitHub Actions runs
+the same suite on every push and pull request to `main`.
 
 ## Windows Instructions
 
